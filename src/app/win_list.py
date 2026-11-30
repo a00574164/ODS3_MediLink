@@ -3,13 +3,15 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 
-FONDO = "#EAF3FF"      
-BLANCO = "#FFFFFF"   
-BOTON = "#D6E7FF"     
-BORDE = "#243B5A"    
-TEXTO = "#1F2937"      
-DETALLE = "#6B9BD2"    
-GRIS = "#7A8699"      
+FONDO = "#EEF4FA"
+BLANCO = "#FFFFFF"
+BOTON = "#D4E4F7"
+BORDE = "#C0D7F2"
+MARINO = "#0E3156"
+MARINO_HOVER = "#174678"
+TEXTO = "#1F2D3D"
+DETALLE = "#63A4E8"
+GRIS = "#7A8699"
 FUENTE = "Segoe UI"
 
 PLACEHOLDER = "Escribe aquí..."
@@ -23,15 +25,18 @@ DATOS_INICIALES = [
 ]
 
 
-def _crear_boton(padre, texto, comando, ancho=14):
-    """Botón plano con borde azul marino y un efecto simple al pasar el mouse."""
+def _crear_boton(padre, texto, comando, ancho=14, primario=False):
+    """Botón plano; primario = relleno marino, secundario = azul claro."""
+    base = MARINO if primario else BOTON
+    hover = MARINO_HOVER if primario else "#C0D7F2"
     b = tk.Button(padre, text=texto, command=comando, width=ancho,
-                  bg=BOTON, fg=TEXTO, activebackground=BLANCO,
-                  activeforeground=TEXTO, relief="flat", bd=0,
-                  highlightthickness=2, highlightbackground=BORDE,
-                  font=(FUENTE, 10, "bold"), cursor="hand2", pady=6)
-    b.bind("<Enter>", lambda e: b.config(bg=BLANCO))
-    b.bind("<Leave>", lambda e: b.config(bg=BOTON))
+                  bg=base, fg="white" if primario else MARINO,
+                  activebackground=hover,
+                  activeforeground="white" if primario else MARINO,
+                  relief="flat", bd=0, highlightthickness=0,
+                  font=(FUENTE, 10, "bold"), cursor="hand2", pady=8)
+    b.bind("<Enter>", lambda e: b.config(bg=hover))
+    b.bind("<Leave>", lambda e: b.config(bg=base))
     return b
 
 
@@ -46,14 +51,13 @@ def open_win_list(parent: tk.Tk):
     sintomas = list(DATOS_INICIALES)
 
     
-    encabezado = tk.Frame(win, bg=BLANCO)
+    encabezado = tk.Frame(win, bg=MARINO)
     encabezado.pack(fill="x")
-    tk.Label(encabezado, text="MediLink - Lista de seguimiento", bg=BLANCO,
-             fg=TEXTO, font=(FUENTE, 11, "bold"), pady=10).pack()
-    tk.Frame(win, bg=BORDE, height=2).pack(fill="x")
+    tk.Label(encabezado, text="✚  MediLink", bg=MARINO,
+             fg="white", font=(FUENTE, 12, "bold"), pady=12).pack()
 
    
-    tk.Label(win, text="Lista de seguimiento", bg=FONDO, fg=TEXTO,
+    tk.Label(win, text="Lista de seguimiento", bg=FONDO, fg=MARINO,
              font=(FUENTE, 24, "bold")).pack(pady=(18, 4))
     tk.Frame(win, bg=DETALLE, height=3, width=90).pack(pady=(0, 14))
 
@@ -92,7 +96,7 @@ def open_win_list(parent: tk.Tk):
     mostrar_placeholder()
 
     
-    _crear_boton(cuerpo, "Agregar", lambda: agregar()).pack(fill="x", pady=(0, 14))
+    _crear_boton(cuerpo, "Agregar", lambda: agregar(), primario=True).pack(fill="x", pady=(0, 14))
 
    
     marco_lista = tk.Frame(cuerpo, bg=BLANCO, highlightthickness=2,
@@ -103,7 +107,7 @@ def open_win_list(parent: tk.Tk):
     scroll.pack(side="right", fill="y", padx=(0, 2), pady=2)
     lb = tk.Listbox(marco_lista, font=(FUENTE, 11), bg=BLANCO, fg=TEXTO,
                     bd=0, highlightthickness=0, relief="flat",
-                    selectbackground=BOTON, selectforeground=TEXTO,
+                    selectbackground=MARINO, selectforeground="white",
                     activestyle="none", exportselection=False,
                     yscrollcommand=scroll.set)
     lb.pack(side="left", fill="both", expand=True, padx=(10, 0), pady=8)
@@ -159,7 +163,7 @@ def open_win_list(parent: tk.Tk):
     inferior.pack(fill="x", pady=(14, 0))
     inferior.columnconfigure(0, weight=1)
     inferior.columnconfigure(1, weight=1)
-    _crear_boton(inferior, "Eliminar", eliminar).grid(row=0, column=0, sticky="w")
+    _crear_boton(inferior, "Eliminar", eliminar, primario=True).grid(row=0, column=0, sticky="w")
     _crear_boton(inferior, "Limpiar lista", limpiar).grid(row=0, column=1, sticky="e")
     _crear_boton(inferior, "Regresar", regresar).grid(row=1, column=0, sticky="w",
                                                       pady=(10, 0))

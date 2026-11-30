@@ -22,3 +22,11 @@ Dosis: 200
 Horario: AYER
 Recordatorio: Sí
 ------------------------------
+Nombre: Jonathan Jimene´z
+Edad: 28
+Fecha: 30/11/2026
+Medicamento: Metformina
+Dosis: 500
+Horario: 08:00
+Recordatorio: Sí
+------------------------------
