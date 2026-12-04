@@ -26,7 +26,7 @@ DATOS_INICIALES = [
 
 
 def _crear_boton(padre, texto, comando, ancho=14, primario=False):
-    """Botón plano; primario = relleno marino, secundario = azul claro."""
+    
     base = MARINO if primario else BOTON
     hover = MARINO_HOVER if primario else "#C0D7F2"
     b = tk.Button(padre, text=texto, command=comando, width=ancho,

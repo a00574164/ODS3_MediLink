@@ -14,7 +14,7 @@ ALTO = 76
 
 
 def boton_grande(parent, icono, texto, command):
-    """Botón grande, de alto contraste y letra grande, pensado para fácil lectura."""
+    
     cv = tk.Canvas(parent, width=ANCHO, height=ALTO, bg=parent["bg"],
                    highlightthickness=0, cursor="hand2")
     fondo = rect_redondeado(cv, 2, 2, ANCHO - 2, ALTO - 2, 22,

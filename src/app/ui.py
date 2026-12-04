@@ -1,4 +1,4 @@
-"""Paleta y utilidades de interfaz compartidas por las ventanas de MediLink."""
+
 import tkinter as tk
 
 COLOR_FONDO = "#EEF4FA"
@@ -17,7 +17,7 @@ FUENTE = "Segoe UI"
 
 def boton_redondeado(parent, width, height, radius, bg_color, hover_color,
                      text, text_color, font, command):
-    """Botón con esquinas redondeadas dibujado sobre un Canvas."""
+    
     canvas = tk.Canvas(
         parent, width=width, height=height,
         bg=parent["bg"], highlightthickness=0, cursor="hand2",
@@ -38,7 +38,7 @@ def boton_redondeado(parent, width, height, radius, bg_color, hover_color,
 
 
 def tarjeta_redondeada(parent, width, height, radius=18, color=COLOR_TARJETA):
-    """Canvas con un rectángulo blanco redondeado; devuelve (canvas, frame_interior)."""
+    
     canvas = tk.Canvas(parent, width=width, height=height,
                        bg=parent["bg"], highlightthickness=0)
     puntos = [
@@ -61,7 +61,7 @@ def linea_decorativa(parent, bg):
 
 
 def rect_redondeado(canvas, x1, y1, x2, y2, r, **kw):
-    """Rectángulo redondeado como polígono suavizado; devuelve el id del item."""
+   
     pts = [x1 + r, y1, x2 - r, y1, x2, y1, x2, y1 + r, x2, y2 - r, x2, y2,
            x2 - r, y2, x1 + r, y2, x1, y2, x1, y2 - r, x1, y1 + r, x1, y1]
     return canvas.create_polygon(pts, smooth=True, **kw)

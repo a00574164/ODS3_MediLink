@@ -59,7 +59,6 @@ def color_cumplimiento(pct):
     return ROJO
 
 
-# ---------------------------------------------------------------- dibujo ----
 
 def _tam(cv):
     w, h = cv.winfo_width(), cv.winfo_height()
@@ -69,7 +68,7 @@ def _tam(cv):
 
 
 def _delta(valor, anterior, mejor_si_sube=True, unidad=""):
-    """Texto y color de la variación contra la semana anterior."""
+   
     if anterior is None:
         return "Primera semana registrada", COLOR_TEXTO_SUAVE
     d = valor - anterior
@@ -123,7 +122,7 @@ def dibujar_indicador(cv, titulo, valor, sufijo, texto_delta, color_delta, color
 
 
 def dibujar_dosis(cv, semana):
-    """Barras verticales: dosis tomadas cada día frente a la meta."""
+    
     cv.delete("all")
     w, h = _tam(cv)
     izq, der, arr, aba = 30, 12, 22, 30
