@@ -15,7 +15,6 @@ def open_win_home(parent: tk.Tk):
     win.resizable(False, False)
     win.configure(bg=COLOR_FONDO)
 
-    # Banda superior con el nombre de la app
     banda = tk.Frame(win, bg=COLOR_PRIMARIO, height=110)
     banda.pack(fill="x")
     banda.pack_propagate(False)
@@ -24,7 +23,6 @@ def open_win_home(parent: tk.Tk):
     tk.Label(banda, text="MediLink", font=(FUENTE, 20, "bold"),
              fg="white", bg=COLOR_PRIMARIO).pack()
 
-    # Tarjeta de bienvenida
     cuerpo = tk.Frame(win, bg=COLOR_FONDO)
     cuerpo.pack(expand=True, fill="both", padx=30, pady=(22, 22))
 
@@ -40,7 +38,6 @@ def open_win_home(parent: tk.Tk):
              font=(FUENTE, 11), fg=COLOR_TEXTO_SUAVE, bg=COLOR_TARJETA,
              justify="center").pack()
 
-    # Botones
     botones = tk.Frame(cuerpo, bg=COLOR_FONDO)
     botones.pack(pady=(18, 0))
     boton_redondeado(

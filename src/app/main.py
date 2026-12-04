@@ -54,7 +54,7 @@ def main():
     for icono, texto, cmd in opciones:
         boton_grande(root, icono, texto, cmd).pack(pady=7)
 
-    # Salir: botón más discreto, pero igualmente grande y legible
+   
     salir = tk.Canvas(root, width=ANCHO, height=56, bg=COLOR_FONDO,
                       highlightthickness=0, cursor="hand2")
     fondo = rect_redondeado(salir, 2, 2, ANCHO - 2, 54, 20,

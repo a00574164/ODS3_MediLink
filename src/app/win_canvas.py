@@ -1,12 +1,4 @@
-"""
-MediLink — Gráficas y reportes (vista semanal).
 
-Versión simplificada: tres indicadores (cumplimiento, bienestar y síntomas)
-y dos gráficas (dosis por día y síntomas de la semana). Se navega de
-semana en semana con las flechas. Solo usa tkinter; los datos son ficticios.
-
-Se conserva la función de entrada `open_win_canvas(parent)`.
-"""
 import random
 import tkinter as tk
 from datetime import date, timedelta
@@ -27,21 +19,19 @@ DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
 MESES = ["ene", "feb", "mar", "abr", "may", "jun",
          "jul", "ago", "sep", "oct", "nov", "dic"]
 SINTOMAS = ["Fatiga", "Dolor de cabeza", "Mareo", "Insomnio", "Náuseas"]
-DOSIS_POR_DIA = 4          # Metformina x2, Losartán x1, Atorvastatina x1
+DOSIS_POR_DIA = 4          
 NUM_SEMANAS = 6
 
 
-# ----------------------------------------------------------------- datos ----
 
 def generar_semanas():
-    """Últimas NUM_SEMANAS semanas completas (lunes a domingo) con datos de
-    demostración deterministas que muestran una mejoría gradual."""
+   
     hoy = date.today()
     lunes_actual = hoy - timedelta(days=hoy.weekday())
     semanas = []
     for k in range(NUM_SEMANAS, 0, -1):
         inicio = lunes_actual - timedelta(weeks=k)
-        i = NUM_SEMANAS - k                      # 0 = más antigua
+        i = NUM_SEMANAS - k                     
         rng = random.Random(inicio.toordinal())
         p = min(0.62 + 0.06 * i, 0.97)
         dosis = [sum(rng.random() < p for _ in range(DOSIS_POR_DIA)) for _ in DIAS]
@@ -154,7 +144,7 @@ def dibujar_dosis(cv, semana):
         cx = izq + ranura * (i + 0.5)
         y = base - alto * v / DOSIS_POR_DIA
         color = color_cumplimiento(100 * v / DOSIS_POR_DIA)
-        # Barra de fondo (meta) y barra real, ambas redondeadas arriba
+        
         cv.create_rectangle(cx - ancho_barra / 2, arr, cx + ancho_barra / 2, base,
                             fill="#F1F6FB", outline="")
         if v:
@@ -167,7 +157,7 @@ def dibujar_dosis(cv, semana):
 
 
 def dibujar_sintomas(cv, semana):
-    """Barras horizontales ordenadas de mayor a menor frecuencia."""
+    
     cv.delete("all")
     w, h = _tam(cv)
     datos = sorted(semana["sintomas"], key=lambda s: s[1], reverse=True)
@@ -190,7 +180,6 @@ def dibujar_sintomas(cv, semana):
                        fill=COLOR_PRIMARIO, font=(FUENTE, 10, "bold"))
 
 
-# ------------------------------------------------------------- ventana ----
 
 def _tarjeta(padre, fila, columna, columnspan=1, titulo=None, subtitulo=None,
              alto=120):
@@ -219,7 +208,6 @@ def open_win_canvas(parent: tk.Tk):
     win.minsize(760, 560)
     win.configure(bg=COLOR_FONDO)
 
-    # ---------- Encabezado ----------
     banda = tk.Frame(win, bg=COLOR_PRIMARIO)
     banda.pack(fill="x")
     textos = tk.Frame(banda, bg=COLOR_PRIMARIO)
@@ -232,7 +220,6 @@ def open_win_canvas(parent: tk.Tk):
                      "← Regresar", COLOR_PRIMARIO, (FUENTE, 10, "bold"),
                      win.destroy).pack(side="right", padx=24)
 
-    # ---------- Selector de semana ----------
     nav = tk.Frame(win, bg=COLOR_FONDO)
     nav.pack(pady=(16, 4))
 
@@ -259,7 +246,6 @@ def open_win_canvas(parent: tk.Tk):
                        font=(FUENTE, 9))
     lbl_pos.pack()
 
-    # ---------- Tarjetas ----------
     cuerpo = tk.Frame(win, bg=COLOR_FONDO)
     cuerpo.pack(fill="both", expand=True, padx=17, pady=(6, 14))
     for c in range(3):
@@ -271,8 +257,7 @@ def open_win_canvas(parent: tk.Tk):
     cv_bien = _tarjeta(cuerpo, 0, 1, alto=100)
     cv_sint_total = _tarjeta(cuerpo, 0, 2, alto=100)
 
-    # Las dos gráficas se reparten el ancho: 3 columnas -> 2 + 1 no es simétrico,
-    # así que usan un contenedor propio de dos columnas.
+    
     graficas = tk.Frame(cuerpo, bg=COLOR_FONDO)
     graficas.grid(row=1, column=0, columnspan=3, sticky="nsew")
     graficas.columnconfigure(0, weight=1, uniform="g")

@@ -9,7 +9,6 @@ from app.ui import (
     boton_redondeado, linea_decorativa,
 )
 
-# Colores por estado: (texto, fondo de la fila)
 ESTILO_ESTADO = {
     "Tomado": ("#1E7B4A", "#E6F6EC"),
     "Pendiente": ("#A66A00", "#FFF4DC"),
@@ -73,7 +72,6 @@ def open_win_table(parent: tk.Tk):
     win.configure(bg=COLOR_FONDO)
     _configurar_estilo(win)
 
-    # ---------- Encabezado ----------
     encabezado = tk.Frame(win, bg=COLOR_FONDO)
     encabezado.pack(fill="x", padx=30, pady=(22, 0))
     tk.Label(encabezado, text="Historial médico", font=(FUENTE, 22, "bold"),
@@ -82,7 +80,6 @@ def open_win_table(parent: tk.Tk):
              font=(FUENTE, 11), fg=COLOR_ACENTO, bg=COLOR_FONDO).pack(anchor="w")
     linea_decorativa(encabezado, COLOR_FONDO).pack(anchor="w", pady=(8, 0))
 
-    # ---------- Datos de ejemplo ----------
     medicamentos = ["Paracetamol", "Ibuprofeno", "Amoxicilina", "Metformina"]
     dosis_opciones = ["500 mg", "1 g", "250 mg", "2 g", "5 mg"]
     estados = list(ESTILO_ESTADO)
@@ -94,7 +91,7 @@ def open_win_table(parent: tk.Tk):
                           random.choice(dosis_opciones), random.choice(estados)))
     registros.sort(reverse=True)
 
-    # ---------- Resumen por estado ----------
+   
     resumen = tk.Frame(win, bg=COLOR_FONDO)
     resumen.pack(fill="x", padx=30, pady=(14, 10))
     for estado in estados:
@@ -102,7 +99,7 @@ def open_win_table(parent: tk.Tk):
         txt, fondo = ESTILO_ESTADO[estado]
         _chip(resumen, estado, cant, txt, fondo).pack(side="left", padx=(0, 10))
 
-    # ---------- Botón cerrar (se empaqueta primero para quedar abajo) ----------
+   
     pie = tk.Frame(win, bg=COLOR_FONDO)
     pie.pack(side="bottom", fill="x", pady=(8, 20))
     boton_redondeado(
@@ -110,7 +107,6 @@ def open_win_table(parent: tk.Tk):
         "Cerrar", "white", (FUENTE, 11, "bold"), win.destroy,
     ).pack()
 
-    # ---------- Tabla ----------
     contenedor = tk.Frame(win, bg=COLOR_TARJETA, highlightthickness=1,
                           highlightbackground="#D4E4F7")
     contenedor.pack(expand=True, fill="both", padx=30, pady=(0, 4))
@@ -134,7 +130,7 @@ def open_win_table(parent: tk.Tk):
         recolorear()
 
     def recolorear():
-        # Fondo alternado para facilitar la lectura; el estado se colorea en su texto.
+       
         for pos, iid in enumerate(tv.get_children("")):
             base = "par" if pos % 2 == 0 else "impar"
             estado = tv.set(iid, "Estado").replace("●  ", "")

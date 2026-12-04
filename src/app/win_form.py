@@ -15,7 +15,6 @@ HORARIOS = ["08:00", "12:00", "16:00", "20:00"]
 
 
 def _boton(parent, ancho, alto, texto, primario, comando):
-    """Botón grande y redondeado (primario = relleno azul oscuro)."""
     base = COLOR_PRIMARIO if primario else COLOR_SECUNDARIO
     hover = COLOR_PRIMARIO_HOVER if primario else COLOR_SECUNDARIO_HOVER
     cv = tk.Canvas(parent, width=ancho, height=alto, bg=parent["bg"],
@@ -31,7 +30,6 @@ def _boton(parent, ancho, alto, texto, primario, comando):
 
 
 class _Selector:
-    """Fila de botones grandes: se toca uno para elegir el horario."""
 
     def __init__(self, parent, opciones):
         self.valor = ""
@@ -68,12 +66,10 @@ def open_win_form(parent: tk.Tk):
     win.minsize(680, 700)
     win.configure(bg=COLOR_FONDO)
 
-    # Letra grande también en la lista desplegable del combo
     win.option_add("*TCombobox*Listbox.font", (FUENTE, 14))
     estilo = ttk.Style(win)
     estilo.configure("Grande.TCombobox", padding=8)
 
-    # ---------- Encabezado ----------
     banda = tk.Frame(win, bg=COLOR_PRIMARIO)
     banda.pack(fill="x")
     tk.Label(banda, text="Registrar medicina", bg=COLOR_PRIMARIO, fg="white",
@@ -81,7 +77,7 @@ def open_win_form(parent: tk.Tk):
     tk.Label(banda, text="Llene los datos y presione Guardar", bg=COLOR_PRIMARIO,
              fg="#A9C7EA", font=(FUENTE, 12)).pack(pady=(0, 14))
 
-    # El pie se empaqueta antes que el contenido para que los botones siempre se vean
+    
     pie = tk.Frame(win, bg=COLOR_FONDO)
     pie.pack(side="bottom", fill="x", padx=26, pady=(0, 20))
 
@@ -108,7 +104,6 @@ def open_win_form(parent: tk.Tk):
                         highlightbackground=BORDE, highlightcolor=COLOR_ACENTO,
                         insertbackground=COLOR_TEXTO)
 
-    # ---------- Datos del paciente ----------
     t1 = tarjeta("1. Sus datos")
     t1.columnconfigure(0, weight=1)
     t1.columnconfigure(1, weight=1)
@@ -123,7 +118,6 @@ def open_win_form(parent: tk.Tk):
     entFecha = campo(t1)
     entFecha.grid(row=3, column=1, sticky="ew", ipady=7, pady=(2, 0), padx=(14, 0))
 
-    # ---------- Medicamento ----------
     t2 = tarjeta("2. Su medicina")
     t2.columnconfigure(0, weight=3)
     t2.columnconfigure(1, weight=2)
@@ -147,7 +141,6 @@ def open_win_form(parent: tk.Tk):
                    selectcolor=COLOR_TARJETA, font=(FUENTE, 13), cursor="hand2"
                    ).grid(row=4, column=0, columnspan=2, sticky="w")
 
-    # ---------- Acciones ----------
     def poner_fecha_hoy():
         entFecha.delete(0, "end")
         entFecha.insert(0, date.today().strftime("%d/%m/%Y"))
